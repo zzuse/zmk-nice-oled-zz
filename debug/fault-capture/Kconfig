@@ -1,0 +1,7 @@
+config FAULT_CAPTURE
+    bool "Record fatal errors, kill only the faulting thread, and re-log the fault every 5 s"
+    depends on LOG && THREAD_NAME
+    help
+      Debug aid for reboot loops. Replaces any reboot-on-fatal handler
+      (disable NICE_OLED_REBOOT_ON_FATAL), so Zephyr's deferred fault log
+      survives and can be read over USB at any time after the crash.

@@ -1,0 +1,4 @@
+name: fault-capture
+build:
+  cmake: .
+  kconfig: Kconfig

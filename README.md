@@ -123,7 +123,10 @@ boards/shields/
 │   └── assets/             fonts (PixelOperatorMono 8/12/16), images, animations
 └── dongle_display/         128x64 screen for a dongle, vendored from englmaxi/zmk-dongle-display
     └── widgets/            LVGL object widgets (output, battery, layer, bongo cat, key status, …)
+debug/                      repro and crash-debugging tools, see debug/README.md
 ```
+
+Crashing, rebooting or freezing? See [debug/README.md](debug/README.md) to reproduce it and capture the crash.
 
 ### Widget Reference
 | Widget | File | Description |
