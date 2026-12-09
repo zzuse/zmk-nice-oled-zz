@@ -69,6 +69,28 @@ config ZMK_DONGLE_DISPLAY_WPM_DISABLED_LAYERS
     string "Layers in which the widget is disabled, comma separated"
     default ""
 
+config ZMK_DONGLE_DISPLAY_GUARD
+    bool "Reboot after a crash or hang, and show the cause on the display"
+    depends on CPU_CORTEX_M
+    select HWINFO
+    select REBOOT
+    select THREAD_NAME
+    select THREAD_STACK_INFO
+    select WATCHDOG
+    imply HW_STACK_PROTECTION
+    help
+        Without this a fault halts the dongle until someone presses reset.
+        Starts a 10 s hardware watchdog. It can't be stopped once running, so
+        enter the bootloader with a double press of reset, not a &bootloader
+        key: the watchdog would restart the bootloader in the middle of a flash.
+
+config ZMK_DONGLE_DISPLAY_GUARD_SELFTEST
+    bool "Trigger a fault, a hang and a watchdog reset, one per boot"
+    depends on ZMK_DONGLE_DISPLAY_GUARD
+    help
+        For checking recovery on real hardware. Starts over after every power
+        cycle, so never leave it in a firmware you use.
+
 choice ZMK_DISPLAY_WORK_QUEUE
     default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
 endchoice

@@ -111,6 +111,7 @@ See `boards/shields/nice_oled/Kconfig.defconfig` for animation timings and the r
 | `CONFIG_ZMK_DONGLE_DISPLAY_MAC_MODIFIERS` | n | macOS modifier symbols instead of Windows |
 | `CONFIG_ZMK_DONGLE_DISPLAY_LAYER` | y | Highest active layer name |
 | `CONFIG_ZMK_DONGLE_DISPLAY_DONGLE_BATTERY` | y | Dongle's own battery, on the row below the halves' batteries (top right) |
+| `CONFIG_ZMK_DONGLE_DISPLAY_GUARD` | n | Reboot after a crash or hang and show the cause on the screen until the next reset. Starts a watchdog, so enter the bootloader with a double press of reset, not `&bootloader` |
 
 See `boards/shields/dongle_display/Kconfig.defconfig` for the rest.
 
